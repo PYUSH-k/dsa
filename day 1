@@ -1,15 +1,83 @@
-leetcode 283 
-solution obtimal
+Question - 1
+LeetCode - 283 
+Move Zeroes 
+Brute Force 
 class Solution {
     public void moveZeroes(int[] nums) {
+        int n = nums.length;
+        int[] temp = new int[n];
         int j = 0;
-        for (int i = 0; i < nums.length; i++) {
-            if (nums[i] != 0) {
-                int temp = nums[i];
-                nums[i] = nums[j];
-                nums[j] = temp;
+
+        for(int i = 0; i < n; i++) {
+            if(nums[i] != 0){
+                temp[j] = nums[i];
+                j++;
+            }
+        }
+        for(int i = 0; i < n; i++) {
+            nums[i] = temp[i];
+        }
+    }
+}
+Time -- O(N)
+Space -- O(N)
+
+Optimal Approach  
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int n = nums.length;
+        int j = 0; 
+        for(int i = 0; i < n; i++){
+            if(nums[i] != 0){
+                if(i != j){
+                    int temp = nums[i];
+                    nums[i] = nums[j];
+                    nums[j] = temp;
+                }
                 j++;
             }
         }
     }
 }
+Time -- O(N)
+Space -- O(1)
+
+
+Question - 2
+LeetCode - 217 
+Contains Duplicates 
+Brute force 
+TLE
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        for(int i = 0; i < n; i++) {
+            for(int j = i + 1; j < n; j++) {
+                if(nums[i] == nums[j]){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+Time -- O(N^2)
+Space -- O(1)
+
+
+Better 
+Sorting 
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        Arrays.sort(nums);
+        for(int i = 1; i < nums.length; i++){
+            if(nums[i] == nums[ i - 1]){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+Time -- O(NlogN)
+Space -- O(1)
